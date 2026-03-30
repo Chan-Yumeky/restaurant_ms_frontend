@@ -1,0 +1,107 @@
+/**
+ * 全局主题配色方案（亮色为主，金色点缀，带中式气质）
+ */
+
+:root {
+  /* 品牌色系 */
+  --color-gold: #d4af37;
+  --color-gold-light: #f4dd8a;
+  --color-gold-lighter: #faf3da;
+  --color-gold-dark: #b8941f;
+
+  /* 浅色背景与墨灰 */
+  --color-paper: #f7f5f0;       /* 类似宣纸的底色 */
+  --color-paper-soft: #f2f2f6;
+  --color-ink-soft: #e5e7eb;
+
+  /* 辅助青蓝系（轻量点缀） */
+  --color-blue-soft: #8fb4d9;
+  --color-blue-light: #e8f1fb;
+
+  /* 背景 */
+  --bg-app: radial-gradient(1200px 600px at 0% 0%, rgba(212, 175, 55, 0.10), transparent 60%),
+             radial-gradient(900px 500px at 100% 0%, rgba(143, 180, 217, 0.10), transparent 55%),
+             linear-gradient(135deg, #f9fafb 0%, #f5f5f7 40%, #f3f4f6 100%);
+  --bg-main-card: #ffffff;
+  --bg-card: #ffffff;
+
+  /* 文字颜色 */
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #c0c4cc;
+
+  /* 趋势颜色 */
+  --trend-up: #d4af37;
+  --trend-down: #67c23a;
+
+  /* 阴影 */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-card-soft: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+}
+
+/* 全局背景与字体微调，在 App.vue 中已引入 */
+body {
+  background: var(--bg-app);
+  color: var(--text-primary);
+}
+
+/* 统一卡片样式：亮色卡片 + 细金边 */
+.el-card {
+  border-radius: 12px;
+  border: 1px solid rgba(221, 221, 230, 0.9);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.el-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+/* 统一按钮主色调：金色主按钮 */
+.el-button--primary {
+  background-image: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+  border-color: var(--color-gold-dark);
+  color: #111827;
+  font-weight: 600;
+}
+
+.el-button--primary:hover {
+  background-image: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  border-color: var(--color-gold);
+}
+
+.el-button--primary:focus-visible {
+  box-shadow: 0 0 0 2px rgba(250, 250, 249, 0.4),
+    0 0 0 4px rgba(212, 175, 55, 0.45);
+}
+
+/* 次要按钮在亮色背景下的样式微调 */
+.el-button--default {
+  background: #ffffff;
+  border-color: #d4d7dd;
+  color: var(--text-regular);
+}
+
+.el-button--default:hover {
+  border-color: rgba(212, 175, 55, 0.8);
+  color: #303133;
+  background: #fdfaf3;
+}
+
+/* 表格头、分割线适配亮色主题 */
+.el-table {
+  --el-table-header-bg-color: #f5f7fa;
+  --el-table-bg-color: #ffffff;
+  --el-table-text-color: var(--text-regular);
+  --el-table-header-text-color: var(--text-secondary);
+  --el-table-border-color: #ebeef5;
+}
+
+.el-divider {
+  border-color: #e4e7ed;
+}
